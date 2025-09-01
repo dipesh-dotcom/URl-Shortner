@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "corsheaders",
-    "shortURL"
+    "shortURL",
 ]
 
 MIDDLEWARE = [
@@ -132,6 +132,11 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
 CORS_ALLOWED_ORIGINS = [
-    
+    config("FRONTEND_API"),
 ]
-CORS_ALLOW_CREDENTIALS: True
+
+CSRF_TRUSTED_ORIGINS = [
+    config("FRONTEND_API"),
+]
+
+CORS_ALLOW_CREDENTIALS= True
